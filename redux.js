@@ -6,6 +6,11 @@ const counterReducer = (state = { counter: 0 }, action) => {
       counter: state.counter + 1,
     }; // - It can return datatype but generally it return an js obect directly if we dont want add any check
   }
+  if (action.type === "decrement") {
+    return {
+      counter: state.counter - 1,
+    }; // - It can return datatype but generally it return an js obect directly if we dont want add any check
+  }
   return state; // return unchanged state for unknown actions
 }; // 3.Pass the reducer function as a parameter in createStore
 
@@ -20,7 +25,8 @@ const counterSubscriber = () => {
 
 store.subscribe(counterSubscriber); // 5. Add a subscriber
 
-store.dispatch({ type: "increment" }); // 6. this dispatch causes the counterSubscriber() to run again
+store.dispatch({ type: "increment" });
+store.dispatch({ type: "decrement" }); // 6. this dispatch causes the counterSubscriber() to run again
 
 // const counterReducer2 = (state, action) => {
 //   return {
